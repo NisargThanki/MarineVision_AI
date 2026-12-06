@@ -13,6 +13,8 @@ MarineVision AI is designed to detect and identify marine debris in underwater i
 - Torchvision
 - Faster R-CNN
 - ResNet50 FPN
+- TorchMetrics (mAP evaluation)
+- OpenRouter API (`nvidia/nemotron-3.5-super-vl:free` vision model)
 - Streamlit
 - Pandas
 - Pillow
@@ -28,6 +30,20 @@ This project uses the **SeaClear Marine Debris Dataset**.
 
 The original dataset is not included in this repository.
 
+Source: [SeaClear Marine Debris Detection & Segmentation Dataset (4TU.ResearchData)](https://doi.org/10.4121/4f1dff25-e157-4399-a5d4-478055461689), CC BY 4.0.
+
+## Model and Results
+
+- 12 selected categories (plus background), 5,520 training / 1,183 validation / 1,184 test images
+- Fine-tuned from COCO-pretrained weights for 22 epochs; best checkpoint at **epoch 7** (validation loss 0.2438)
+- Test results: **mAP 0.570**, mAP@50 0.821, mAP@75 0.653, mAR@100 0.650
+
+## AI Model Integration
+
+The detector output and the image are sent to a vision-language model (`nvidia/nemotron-3.5-super-vl:free` through OpenRouter), which adds an environmental analysis: visible objects, environmental observations, potential impacts, marine risks, cleanup suggestions and an overall assessment. This was tested on 20 fixed test images (20/20 successful); results are in `results/marinevision_openrouter_20_image_results.json`.
+
+The API key is not stored in the repository. Set it as an environment variable `OPENROUTER_API_KEY` for the notebook, or in `.streamlit/secrets.toml` for the app.
+
 ## Project Structure
 
 ```text
@@ -39,10 +55,13 @@ MarineVision_AI/
 │   ├── detection.py
 │   └── model_loader.py
 ├── notebooks/
-│   └── MarineVision_AI_Fresh_22_Epoch_Final.ipynb
+│   ├── MarineVision_AI_Final.ipynb
+│   └── MarineVision_AI_Final.pdf
 ├── models/
 │   └── fresh_22_epochs/
 ├── results/
+├── MarineVision_AI_Project_Report.pdf
+├── MarineVision_AI_Presentation_Final.pptx
 ├── requirements.txt
 ├── .gitignore
 └── README.md
@@ -111,7 +130,7 @@ streamlit run app.py
 
 Evaluation metrics, experimental results, dataset analysis and sample prediction outputs are available in the `results/` directory.
 
-The final training notebook and its PDF export are available in the `notebooks/` directory.
+The final training notebook (`MarineVision_AI_Final.ipynb`) and its PDF export are available in the `notebooks/` directory. The project report is `MarineVision_AI_Project_Report.pdf`.
 
 ## License
 
