@@ -8,7 +8,7 @@ from PIL import Image
 
 OPENROUTER_API_URL = "https://openrouter.ai/api/v1/chat/completions"
 
-OPENROUTER_MODEL = "deepseek/deepseek-v4.1-flash"
+OPENROUTER_MODEL = "nvidia/nemotron-3.5-super-vl:free"
 
 
 def analyze_with_openrouter(image, detected_objects):

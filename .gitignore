@@ -54,3 +54,5 @@ results/gemini_report_*.json
 
 # Downloaded sample images and browser files
 samples/
+# Model distribution archive
+MarineVision_AI_Models.zip
